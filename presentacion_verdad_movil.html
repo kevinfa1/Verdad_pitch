@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Verdad Nicaragua</title>
+<style>
+  :root {
+    --canvas: #FAF8F4;      /* blanco lino cálido */
+    --sand: #F1ECE2;        /* arena suave */
+    --card: #FFFFFF;        /* blanco limpio */
+    --wood: #2C2620;        /* madera oscura / tinta principal */
+    --wood-soft: #6B6156;   /* texto secundario */
+    --teak: #8C6D4F;        /* madera teca */
+    --jungle: #3B5240;      /* verde selva */
+    --jungle-soft: #EDF2EE;
+    --sea: #496A78;         /* azul Pacífico suave */
+    --sand-line: #E3DBD0;   /* borde sutil */
+    --warm-accent: #B86F52; /* terracota apagada */
+    --warm-soft: #F9F0EC;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #23201D;
+    color: var(--wood);
+    overflow: hidden;
+  }
+
+  .deck-shell {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    height: 100dvh;
+    margin: 0 auto;
+    background: var(--canvas);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 28px 64px rgba(0,0,0,0.42);
+  }
+
+  /* Encabezado minimalista */
+  .topbar {
+    padding: 13px 20px 10px;
+    background: var(--canvas);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .logo-word {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--wood);
+  }
+
+  /* Botón compacto ES / EN */
+  .lang-switch {
+    display: inline-flex;
+    background: var(--sand);
+    border: 1px solid var(--sand-line);
+    border-radius: 99px;
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--wood-soft);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .lang-btn.active {
+    background: var(--wood);
+    color: #FAF8F4;
+  }
+
+  .progress-track {
+    height: 2px;
+    background: var(--sand-line);
+    width: 100%;
+    flex-shrink: 0;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--jungle);
+    transition: width 0.3s ease;
+    width: 16.66%;
+  }
+
+  /* Slides */
+  .slides-viewport {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 24px 22px 20px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    opacity: 0;
+    transform: translateX(22px);
+    pointer-events: none;
+    transition: opacity 0.28s ease, transform 0.28s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+  }
+
+  .slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  .slide.prev {
+    transform: translateX(-22px);
+  }
+
+  .eyebrow {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teak);
+  }
+
+  h1, h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    color: var(--wood);
+    letter-spacing: -0.01em;
+  }
+
+  h1 {
+    font-size: 30px;
+    line-height: 1.15;
+  }
+
+  h2 {
+    font-size: 24px;
+    line-height: 1.22;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--wood-soft);
+  }
+
+  /* Cover con gráfico elegante */
+  .slide-cover {
+    background: linear-gradient(175deg, #3B5240 0%, #2B3C2F 60%, #232E27 100%);
+    color: #FAF8F4;
+    justify-content: space-between;
+    padding: 32px 24px 24px;
+    gap: 16px;
+  }
+
+  .slide-cover h1 {
+    color: #FFFFFF;
+  }
+
+  .slide-cover .subtitle {
+    color: rgba(250,248,244,0.82);
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  .cover-visual {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 16px;
+    padding: 15px 12px 10px;
+  }
+
+  .cover-visual-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(250,248,244,0.68);
+    margin-bottom: 6px;
+    padding: 0 2px;
+  }
+
+  .hook-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px solid rgba(255,255,255,0.16);
+    padding-top: 16px;
+  }
+
+  .hook-item {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    line-height: 1.4;
+    color: rgba(255,255,255,0.92);
+  }
+
+  .hook-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #C9B296;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  /* Superficies limpias */
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--sand-line);
+    border-radius: 14px;
+    padding: 16px;
+  }
+
+  .panel-soft {
+    background: var(--sand);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--wood);
+  }
+
+  .big-stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--sand-line);
+    border-radius: 12px;
+    padding: 14px 12px;
+  }
+
+  .stat-label {
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--wood-soft);
+    margin-bottom: 4px;
+  }
+
+  .stat-num {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    color: var(--wood);
+  }
+
+  .stat-num.jungle { color: var(--jungle); }
+  .stat-num.warm { color: var(--warm-accent); }
+
+  .stat-note {
+    font-size: 11.5px;
+    color: var(--wood-soft);
+    margin-top: 2px;
+  }
+
+  /* Barras simples */
+  .mix-row {
+    margin-bottom: 11px;
+  }
+  .mix-row:last-child { margin-bottom: 0; }
+  .mix-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--wood);
+    margin-bottom: 5px;
+  }
+  .mix-track {
+    height: 7px;
+    background: var(--sand);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .mix-fill {
+    height: 100%;
+    border-radius: 99px;
+  }
+
+  /* Hero insight box */
+  .hero-note {
+    background: var(--jungle-soft);
+    border-left: 3px solid var(--jungle);
+    border-radius: 0 12px 12px 0;
+    padding: 14px 15px;
+  }
+
+  .hero-note.warm {
+    background: var(--warm-soft);
+    border-left-color: var(--warm-accent);
+  }
+
+  .hero-note-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    color: var(--wood);
+    margin-bottom: 4px;
+  }
+
+  .hero-note-body {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--wood-soft);
+  }
+
+  /* Pasos simples */
+  .step-card {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--sand-line);
+  }
+  .step-card:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .step-num {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    color: var(--teak);
+    width: 24px;
+    flex-shrink: 0;
+    line-height: 1.1;
+  }
+
+  .step-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--wood);
+    margin-bottom: 2px;
+  }
+
+  .step-desc {
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--wood-soft);
+  }
+
+  /* Toggle Antes / Después */
+  .toggle-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--sand);
+    padding: 3px;
+    border-radius: 10px;
+    gap: 3px;
+  }
+
+  .toggle-btn {
+    border: none;
+    background: transparent;
+    padding: 8px 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--wood-soft);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .toggle-btn.active {
+    background: var(--card);
+    color: var(--wood);
+    box-shadow: 0 2px 6px rgba(44,38,32,0.08);
+  }
+
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+  .mini-table th {
+    text-align: left;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--wood-soft);
+    padding: 7px 6px;
+    border-bottom: 1px solid var(--sand-line);
+  }
+  .mini-table td {
+    padding: 8px 6px;
+    border-bottom: 1px solid #F3EFE8;
+    color: var(--wood);
+  }
+  .mini-table tr:last-child td { border-bottom: none; }
+  .pill-hide {
+    font-size: 10px;
+    color: var(--warm-accent);
+    background: var(--warm-soft);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  /* Footer de navegación */
+  .nav-bar {
+    padding: 12px 20px calc(14px + env(safe-area-inset-bottom));
+    background: var(--canvas);
+    border-top: 1px solid var(--sand-line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .nav-btn {
+    border: 1px solid var(--sand-line);
+    background: transparent;
+    color: var(--wood);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 99px;
+    cursor: pointer;
+    min-width: 92px;
+  }
+
+  .nav-btn.primary {
+    background: var(--jungle);
+    border-color: var(--jungle);
+    color: #FFFFFF;
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  .dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sand-line);
+    transition: all 0.2s ease;
+  }
+  .dot.active {
+    width: 16px;
+    border-radius: 99px;
+    background: var(--jungle);
+  }
+</style>
+</head>
+<body>
+
+<div class="deck-shell">
+  <div class="topbar">
+    <div class="logo-word">Verdad</div>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button class="lang-btn active" id="langEs" onclick="setLang('es')">ES</button>
+      <button class="lang-btn" id="langEn" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="slides-viewport" id="viewport">
+
+    <!-- SLIDE 1: HOOK CON GRÁFICO -->
+    <section class="slide slide-cover active">
+      <div>
+        <h1 data-i18n="s1_title">Más claridad en los números de Verdad.</h1>
+        <p class="subtitle" data-i18n="s1_sub">
+          Una vista simple de un año completo, sin cambiar lo que ya hacen bien.
+        </p>
+      </div>
+
+      <div class="cover-visual">
+        <div class="cover-visual-label">
+          <span data-i18n="m_jan">Enero</span>
+          <span data-i18n="s1_chart_lbl">Ritmo anual</span>
+          <span data-i18n="m_dec">Diciembre</span>
+        </div>
+        <svg viewBox="0 0 320 122" width="100%" height="auto" aria-label="Annual rhythm">
+          <defs>
+            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#C9B296" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#C9B296" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <line x1="12" y1="30" x2="308" y2="30" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <line x1="12" y1="64" x2="308" y2="64" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="12" y1="98" x2="308" y2="98" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <path d="M12,34 C32,32 48,36 68,35 C88,34 102,48 122,68 C142,84 156,74 176,68 C196,62 214,82 234,92 C250,97 262,92 276,64 C288,40 298,28 308,22 L308,98 L12,98 Z" fill="url(#areaGrad)"/>
+          <path d="M12,34 C32,32 48,36 68,35 C88,34 102,48 122,68 C142,84 156,74 176,68 C196,62 214,82 234,92 C250,97 262,92 276,64 C288,40 298,28 308,22" fill="none" stroke="#E5D5BF" stroke-width="2.2" stroke-linecap="round"/>
+
+          <circle cx="242" cy="94" r="4" fill="#B86F52" stroke="#FAF8F4" stroke-width="1.4"/>
+          <text id="svgLow" x="242" y="112" text-anchor="middle" font-size="8.5" fill="#E5B9A6" font-weight="600">Valle · Oct</text>
+
+          <circle cx="304" cy="24" r="4.5" fill="#FAF8F4" stroke="#3B5240" stroke-width="1.5"/>
+          <text id="svgPeak" x="276" y="18" text-anchor="end" font-size="8.5" fill="#FAF8F4" font-weight="600">Pico · Dic (4x)</text>
+
+          <circle cx="176" cy="68" r="3" fill="#C9B296"/>
+          <text id="svgSwell" x="176" y="59" text-anchor="middle" font-size="8" fill="rgba(250,248,244,0.75)">Swell · Jul</text>
+        </svg>
+      </div>
+
+      <div class="hook-list">
+        <div class="hook-item"><span class="hook-dot"></span><span data-i18n="s1_b1"><strong>Mejores y peores meses</strong> para proteger tarifas todo el año.</span></div>
+        <div class="hook-item"><span class="hook-dot"></span><span data-i18n="s1_b2"><strong>Ingeniería de menú y extras</strong> que más margen dejan por huésped.</span></div>
+        <div class="hook-item"><span class="hook-dot"></span><span data-i18n="s1_b3"><strong>Cuánto se va en comisiones</strong> de Booking frente a reserva directa.</span></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: LO QUE VEN 1 (EL AÑO) -->
+    <section class="slide">
+      <div>
+        <div class="eyebrow" data-i18n="s2_eye">Lo que van a ver · 1 de 3</div>
+        <h2 data-i18n="s2_title">Diciembre vende 4 veces más que octubre.</h2>
+        <p class="subtitle" style="margin-top:6px;" data-i18n="s2_sub">
+          Vista clara del ritmo mensual de ocupación e ingresos.
+        </p>
+      </div>
+
+      <div class="panel" style="padding:14px 10px 8px;">
+        <svg viewBox="0 0 340 148" width="100%" height="auto" aria-label="Monthly bars">
+          <rect x="14"  y="40" width="18" height="84" rx="4" fill="#3B5240"/>
+          <text x="23"  y="138" text-anchor="middle" font-size="9" fill="#6B6156">E</text>
+          <rect x="41"  y="46" width="18" height="78" rx="4" fill="#3B5240"/>
+          <text x="50"  y="138" text-anchor="middle" font-size="9" fill="#6B6156">F</text>
+          <rect x="68"  y="41" width="18" height="83" rx="4" fill="#3B5240"/>
+          <text x="77"  y="138" text-anchor="middle" font-size="9" fill="#6B6156">M</text>
+          <rect x="95"  y="52" width="18" height="72" rx="4" fill="#3B5240"/>
+          <text x="104" y="138" text-anchor="middle" font-size="9" fill="#6B6156">A</text>
+          <rect x="122" y="90" width="18" height="34" rx="4" fill="#B86F52" opacity="0.72"/>
+          <text x="131" y="138" text-anchor="middle" font-size="9" fill="#6B6156">M</text>
+          <rect x="149" y="83" width="18" height="41" rx="4" fill="#B86F52" opacity="0.72"/>
+          <text x="158" y="138" text-anchor="middle" font-size="9" fill="#6B6156">J</text>
+          <rect x="176" y="77" width="18" height="47" rx="4" fill="#B86F52" opacity="0.72"/>
+          <text x="185" y="138" text-anchor="middle" font-size="9" fill="#6B6156">J</text>
+          <rect x="203" y="88" width="18" height="36" rx="4" fill="#B86F52" opacity="0.72"/>
+          <text x="212" y="138" text-anchor="middle" font-size="9" fill="#6B6156">A</text>
+          <rect x="230" y="101" width="18" height="23" rx="4" fill="#B86F52"/>
+          <text x="239" y="138" text-anchor="middle" font-size="9" fill="#6B6156">S</text>
+          <rect x="257" y="102" width="18" height="22" rx="4" fill="#B86F52"/>
+          <text x="266" y="138" text-anchor="middle" font-size="9" font-weight="700" fill="#B86F52">O</text>
+          <rect x="284" y="68" width="18" height="56" rx="4" fill="#3B5240"/>
+          <text x="293" y="138" text-anchor="middle" font-size="9" fill="#6B6156">N</text>
+          <rect x="311" y="26" width="18" height="98" rx="4" fill="#2C2620"/>
+          <text x="320" y="138" text-anchor="middle" font-size="9" font-weight="700" fill="#2C2620">D</text>
+          <line x1="10" y1="124" x2="333" y2="124" stroke="#E3DBD0" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <div class="big-stat-row">
+        <div class="stat-card">
+          <div class="stat-label" data-i18n="s2_high_lbl">Temporada Alta</div>
+          <div class="stat-num jungle">83%</div>
+          <div class="stat-note" data-i18n="s2_high_sub">Noviembre – Abril</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label" data-i18n="s2_low_lbl">Temporada Verde</div>
+          <div class="stat-num warm">46%</div>
+          <div class="stat-note" data-i18n="s2_low_sub">Mayo – Octubre</div>
+        </div>
+      </div>
+
+      <div class="panel-soft" data-i18n="s2_take">
+        <strong>Decisión simple:</strong> anticipar retiros y alianzas en meses bajos, y proteger fechas pico con estadías mínimas.
+      </div>
+    </section>
+
+    <!-- SLIDE 3: LO QUE VEN 2 (EXTRAS E INGENIERIA DE MENU) -->
+    <section class="slide">
+      <div>
+        <div class="eyebrow" data-i18n="s3_eye">Lo que van a ver · 2 de 3</div>
+        <h2 data-i18n="s3_title">Casi la mitad del ingreso viene de extras.</h2>
+        <p class="subtitle" style="margin-top:6px;" data-i18n="s3_sub">
+          Identificar qué experiencias —y qué platos o bebidas— dejan más margen.
+        </p>
+      </div>
+
+      <div class="hero-note">
+        <div class="hero-note-title" data-i18n="s3_box_title">Ingeniería de menú</div>
+        <div class="hero-note-body" data-i18n="s3_box_body">
+          Detectar qué platos y bebidas del bar son los más rentables y populares para destacarlo mejor, sin subir precios a ciegas.
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="stat-label" style="margin-bottom:12px;" data-i18n="s3_mix_lbl">De dónde entra el dinero</div>
+        <div class="mix-row">
+          <div class="mix-top"><span data-i18n="cat_rooms">Casitas y habitaciones</span><strong>58%</strong></div>
+          <div class="mix-track"><div class="mix-fill" style="width:58%; background:var(--jungle);"></div></div>
+        </div>
+        <div class="mix-row">
+          <div class="mix-top"><span data-i18n="cat_fb">Bar y cenas</span><strong>21%</strong></div>
+          <div class="mix-track"><div class="mix-fill" style="width:21%; background:var(--warm-accent);"></div></div>
+        </div>
+        <div class="mix-row">
+          <div class="mix-top"><span data-i18n="cat_surf">Surf</span><strong>11%</strong></div>
+          <div class="mix-track"><div class="mix-fill" style="width:11%; background:var(--sea);"></div></div>
+        </div>
+        <div class="mix-row">
+          <div class="mix-top"><span data-i18n="cat_well">Yoga y masajes</span><strong>7%</strong></div>
+          <div class="mix-track"><div class="mix-fill" style="width:7%; background:var(--teak);"></div></div>
+        </div>
+        <div class="mix-row">
+          <div class="mix-top"><span data-i18n="cat_boat">Viajes en panga</span><strong>4%</strong></div>
+          <div class="mix-track"><div class="mix-fill" style="width:4%; background:#9BA89E;"></div></div>
+        </div>
+      </div>
+
+      <div class="panel-soft" data-i18n="s3_take">
+        <strong>Decisión simple:</strong> enfocar esfuerzo en las experiencias y el menú que más valor dejan por huésped.
+      </div>
+    </section>
+
+    <!-- SLIDE 4: LO QUE VEN 3 (COMISIONES BOOKING VS DIRECTO) -->
+    <section class="slide">
+      <div>
+        <div class="eyebrow" data-i18n="s4_eye">Lo que van a ver · 3 de 3</div>
+        <h2 data-i18n="s4_title">Cuánto dinero se queda en comisiones.</h2>
+        <p class="subtitle" style="margin-top:6px;" data-i18n="s4_sub">
+          Con su reputación en TripAdvisor, cada reserva directa vale más que una por plataforma.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="stat-label" style="margin-bottom:12px;" data-i18n="s4_mix_lbl">Cómo reservan los huéspedes</div>
+        <div class="mix-row">
+          <div class="mix-top"><span data-i18n="ch_direct">Directo Web</span><strong>38%</strong></div>
+          <div class="mix-track"><div class="mix-fill" style="width:38%; background:var(--jungle);"></div></div>
+        </div>
+        <div class="mix-row">
+          <div class="mix-top"><span data-i18n="ch_ota">Booking / Plataformas</span><strong>28%</strong></div>
+          <div class="mix-track"><div class="mix-fill" style="width:28%; background:var(--warm-accent);"></div></div>
+        </div>
+        <div class="mix-row">
+          <div class="mix-top"><span data-i18n="ch_pkg">Paquetes Surf / Wellness</span><strong>20%</strong></div>
+          <div class="mix-track"><div class="mix-fill" style="width:20%; background:var(--sea);"></div></div>
+        </div>
+        <div class="mix-row">
+          <div class="mix-top"><span data-i18n="ch_ref">Referidos / Retiros</span><strong>14%</strong></div>
+          <div class="mix-track"><div class="mix-fill" style="width:14%; background:var(--teak);"></div></div>
+        </div>
+      </div>
+
+      <div class="hero-note warm">
+        <div class="hero-note-title" data-i18n="s4_box_title">~$17,200 – $20,600 / año</div>
+        <div class="hero-note-body" data-i18n="s4_box_body">
+          Estimado que se va en comisiones (15–18%) cuando un cuarto entra por Booking en vez de directo.
+        </div>
+      </div>
+
+      <div class="panel-soft" data-i18n="s4_take">
+        <strong>En resumen:</strong> dinero extra en casa sin necesidad de recibir más huéspedes ni subir precios.
+      </div>
+    </section>
+
+    <!-- SLIDE 5: COMO FUNCIONA (SIMPLE) -->
+    <section class="slide">
+      <div>
+        <div class="eyebrow" data-i18n="s5_eye">Cómo funciona</div>
+        <h2 data-i18n="s5_title">Simple, en 3 pasos.</h2>
+        <p class="subtitle" style="margin-top:4px;" data-i18n="s5_sub">Ustedes casi no tienen que hacer nada.</p>
+      </div>
+
+      <div class="panel">
+        <div class="step-card" style="padding-top:0;">
+          <div class="step-num">1</div>
+          <div>
+            <div class="step-title" data-i18n="st1_t">Exportan 2 archivos de QuickBooks</div>
+            <div class="step-desc" data-i18n="st1_d">El resumen mensual de gastos/ingresos y las ventas por servicio. Sin contraseñas ni nombres de clientes.</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div>
+            <div class="step-title" data-i18n="st2_t">Yo ordeno todo</div>
+            <div class="step-desc" data-i18n="st2_d">Junto fechas, limpio categorías y separo impuestos para que los números sean fáciles de leer.</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div>
+            <div class="step-title" data-i18n="st3_t">Les entrego el reporte</div>
+            <div class="step-desc" data-i18n="st3_d">Un Excel ordenado y gráficos claros en 2 semanas, con 3 ideas prácticas.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toggle-bar">
+        <button class="toggle-btn active" id="btnRaw" onclick="setView('raw')" data-i18n="btn_raw">Antes (Crudo)</button>
+        <button class="toggle-btn" id="btnClean" onclick="setView('clean')" data-i18n="btn_clean">Después (Ordenado)</button>
+      </div>
+
+      <div class="panel" style="padding:8px 10px;" id="viewRaw">
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th data-i18n="th_date">Fecha</th>
+              <th data-i18n="th_cust">Cliente</th>
+              <th data-i18n="th_item">Concepto</th>
+              <th data-i18n="th_amt">Monto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>12/22/26</td><td><span class="pill-hide" data-i18n="td_rm">Se borra</span></td><td data-i18n="td_raw1">Casita c/imp.</td><td>$258</td></tr>
+            <tr><td>22-dic</td><td><span class="pill-hide" data-i18n="td_rm">Se borra</span></td><td data-i18n="td_raw2">bar / cena</td><td>$142</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel" style="padding:8px 10px; display:none;" id="viewClean">
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th data-i18n="th_date">Fecha</th>
+              <th data-i18n="th_sea">Temporada</th>
+              <th data-i18n="th_cat">Categoría</th>
+              <th data-i18n="th_net">Neto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-i18n="td_dt">22 dic 2026</td><td data-i18n="td_hi">Alta</td><td data-i18n="td_c1">Alojamiento</td><td><strong>$225</strong></td></tr>
+            <tr><td data-i18n="td_dt">22 dic 2026</td><td data-i18n="td_hi">Alta</td><td data-i18n="td_c2">Bar y cenas</td><td><strong>$142</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: CIERRE Y PRIVACIDAD -->
+    <section class="slide" style="justify-content:space-between;">
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <div>
+          <div class="eyebrow" data-i18n="s6_eye">Privacidad total</div>
+          <h2 data-i18n="s6_title">Cero riesgo para Verdad.</h2>
+        </div>
+
+        <div class="panel">
+          <div class="step-card" style="padding-top:0;">
+            <div class="step-num" style="color:var(--jungle);">✓</div>
+            <div>
+              <div class="step-title" data-i18n="p1_t">Nunca entro a QuickBooks</div>
+              <div class="step-desc" data-i18n="p1_d">Solo recibo los 2 archivos que ustedes decidan enviar.</div>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num" style="color:var(--jungle);">✓</div>
+            <div>
+              <div class="step-title" data-i18n="p2_t">Cero nombres ni cifras públicas</div>
+              <div class="step-desc" data-i18n="p2_d">Para mi portafolio solo usaría porcentajes, nunca montos reales ni nombres.</div>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num" style="color:var(--jungle);">✓</div>
+            <div>
+              <div class="step-title" data-i18n="p3_t">Sin costo ($0)</div>
+              <div class="step-desc" data-i18n="p3_d">Yo gano experiencia real y ustedes un diagnóstico listo para usar.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center; padding-top:12px; border-top:1px solid var(--sand-line);">
+        <div style="font-family:Georgia, serif; font-size:16px; color:var(--wood);">Kevin Flores</div>
+        <div style="font-size:11.5px; color:var(--wood-soft); margin-top:2px;" data-i18n="footer_role">Economía &amp; Ing. Industrial · Gracias por el espacio</div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Navegación -->
+  <div class="nav-bar">
+    <button class="nav-btn" id="btnPrev" onclick="go(-1)">Anterior</button>
+    <div class="dots" id="dots"></div>
+    <button class="nav-btn primary" id="btnNext" onclick="go(1)">Siguiente</button>
+  </div>
+</div>
+
+<script>
+  const I18N = {
+    es: {
+      s1_title: "Más claridad en los números de Verdad.",
+      s1_sub: "Una vista simple de un año completo, sin cambiar lo que ya hacen bien.",
+      m_jan: "Enero",
+      m_dec: "Diciembre",
+      s1_chart_lbl: "Ritmo anual",
+      svg_low: "Valle · Oct",
+      svg_peak: "Pico · Dic (4x)",
+      svg_swell: "Swell · Jul",
+      s1_b1: "<strong>Mejores y peores meses</strong> para proteger tarifas todo el año.",
+      s1_b2: "<strong>Ingeniería de menú y extras</strong> que más margen dejan por huésped.",
+      s1_b3: "<strong>Cuánto se va en comisiones</strong> de Booking frente a reserva directa.",
+
+      s2_eye: "Lo que van a ver · 1 de 3",
+      s2_title: "Diciembre vende 4 veces más que octubre.",
+      s2_sub: "Vista clara del ritmo mensual de ocupación e ingresos.",
+      s2_high_lbl: "Temporada Alta",
+      s2_high_sub: "Noviembre – Abril",
+      s2_low_lbl: "Temporada Verde",
+      s2_low_sub: "Mayo – Octubre",
+      s2_take: "<strong>Decisión simple:</strong> anticipar retiros y alianzas en meses bajos, y proteger fechas pico con estadías mínimas.",
+
+      s3_eye: "Lo que van a ver · 2 de 3",
+      s3_title: "Casi la mitad del ingreso viene de extras.",
+      s3_sub: "Identificar qué experiencias —y qué platos o bebidas— dejan más margen.",
+      s3_box_title: "Ingeniería de menú",
+      s3_box_body: "Detectar qué platos y bebidas del bar son los más rentables y populares para destacarlo mejor, sin subir precios a ciegas.",
+      s3_mix_lbl: "De dónde entra el dinero",
+      cat_rooms: "Casitas y habitaciones",
+      cat_fb: "Bar y cenas",
+      cat_surf: "Surf",
+      cat_well: "Yoga y masajes",
+      cat_boat: "Viajes en panga",
+      s3_take: "<strong>Decisión simple:</strong> enfocar esfuerzo en las experiencias y el menú que más valor dejan por huésped.",
+
+      s4_eye: "Lo que van a ver · 3 de 3",
+      s4_title: "Cuánto dinero se queda en comisiones.",
+      s4_sub: "Con su reputación en TripAdvisor, cada reserva directa vale más que una por plataforma.",
+      s4_mix_lbl: "Cómo reservan los huéspedes",
+      ch_direct: "Directo Web",
+      ch_ota: "Booking / Plataformas",
+      ch_pkg: "Paquetes Surf / Wellness",
+      ch_ref: "Referidos / Retiros",
+      s4_box_title: "~$17,200 – $20,600 / año",
+      s4_box_body: "Estimado que se va en comisiones (15–18%) cuando un cuarto entra por Booking en vez de directo.",
+      s4_take: "<strong>En resumen:</strong> dinero extra en casa sin necesidad de recibir más huéspedes ni subir precios.",
+
+      s5_eye: "Cómo funciona",
+      s5_title: "Simple, en 3 pasos.",
+      s5_sub: "Ustedes casi no tienen que hacer nada.",
+      st1_t: "Exportan 2 archivos de QuickBooks",
+      st1_d: "El resumen mensual de gastos/ingresos y las ventas por servicio. Sin contraseñas ni nombres de clientes.",
+      st2_t: "Yo ordeno todo",
+      st2_d: "Junto fechas, limpio categorías y separo impuestos para que los números sean fáciles de leer.",
+      st3_t: "Les entrego el reporte",
+      st3_d: "Un Excel ordenado y gráficos claros en 2 semanas, con 3 ideas prácticas.",
+      btn_raw: "Antes (Crudo)",
+      btn_clean: "Después (Ordenado)",
+      th_date: "Fecha",
+      th_cust: "Cliente",
+      th_item: "Concepto",
+      th_amt: "Monto",
+      th_sea: "Temporada",
+      th_cat: "Categoría",
+      th_net: "Neto",
+      td_rm: "Se borra",
+      td_raw1: "Casita c/imp.",
+      td_raw2: "bar / cena",
+      td_dt: "22 dic 2026",
+      td_hi: "Alta",
+      td_c1: "Alojamiento",
+      td_c2: "Bar y cenas",
+
+      s6_eye: "Privacidad total",
+      s6_title: "Cero riesgo para Verdad.",
+      p1_t: "Nunca entro a QuickBooks",
+      p1_d: "Solo recibo los 2 archivos que ustedes decidan enviar.",
+      p2_t: "Cero nombres ni cifras públicas",
+      p2_d: "Para mi portafolio solo usaría porcentajes, nunca montos reales ni nombres.",
+      p3_t: "Sin costo ($0)",
+      p3_d: "Yo gano experiencia real y ustedes un diagnóstico listo para usar.",
+      footer_role: "Economía & Ing. Industrial · Gracias por el espacio",
+
+      nav_prev: "Anterior",
+      nav_next: "Siguiente",
+      nav_done: "Listo"
+    },
+    en: {
+      s1_title: "Clearer visibility into Verdad’s numbers.",
+      s1_sub: "A simple full-year view, without changing what you already do well.",
+      m_jan: "January",
+      m_dec: "December",
+      s1_chart_lbl: "Annual rhythm",
+      svg_low: "Low · Oct",
+      svg_peak: "Peak · Dec (4x)",
+      svg_swell: "Swell · Jul",
+      s1_b1: "<strong>Peak and slow months</strong> to protect rates all year long.",
+      s1_b2: "<strong>Menu engineering &amp; extras</strong> that bring the highest margin per guest.",
+      s1_b3: "<strong>How much goes to Booking fees</strong> versus direct bookings.",
+
+      s2_eye: "What you’ll see · 1 of 3",
+      s2_title: "December earns 4 times more than October.",
+      s2_sub: "A clear picture of monthly occupancy and revenue rhythm.",
+      s2_high_lbl: "High Season",
+      s2_high_sub: "November – April",
+      s2_low_lbl: "Green Season",
+      s2_low_sub: "May – October",
+      s2_take: "<strong>Simple takeaway:</strong> plan retreats and partnerships ahead of slow months, and protect peak dates with minimum stays.",
+
+      s3_eye: "What you’ll see · 2 of 3",
+      s3_title: "Nearly half of revenue comes from extras.",
+      s3_sub: "Spot which experiences —and which dishes or drinks— earn the best margin.",
+      s3_box_title: "Menu engineering",
+      s3_box_body: "Identify your most profitable and popular food &amp; bar items to highlight them better, without blindly raising prices.",
+      s3_mix_lbl: "Where revenue comes from",
+      cat_rooms: "Casitas &amp; rooms",
+      cat_fb: "Bar &amp; dinners",
+      cat_surf: "Surf",
+      cat_well: "Yoga &amp; massage",
+      cat_boat: "Boat trips",
+      s3_take: "<strong>Simple takeaway:</strong> focus energy on the experiences and menu items that bring the most value per guest.",
+
+      s4_eye: "What you’ll see · 3 of 3",
+      s4_title: "How much stays in platform fees.",
+      s4_sub: "With your TripAdvisor reputation, every direct booking is worth more than a platform booking.",
+      s4_mix_lbl: "How guests book",
+      ch_direct: "Direct Web",
+      ch_ota: "Booking / OTAs",
+      ch_pkg: "Surf / Wellness Packages",
+      ch_ref: "Referrals / Retreats",
+      s4_box_title: "~$17,200 – $20,600 / year",
+      s4_box_body: "Estimated fees lost (15–18%) when a room books through Booking instead of directly.",
+      s4_take: "<strong>Bottom line:</strong> extra money kept in-house without needing more guests or higher rates.",
+
+      s5_eye: "How it works",
+      s5_title: "Simple, in 3 steps.",
+      s5_sub: "Almost no effort required on your end.",
+      st1_t: "Export 2 files from QuickBooks",
+      st1_d: "Monthly income/expense summary and sales by service. No passwords or guest names.",
+      st2_t: "I organize everything",
+      st2_d: "I align dates, clean up categories, and separate taxes so the numbers are easy to read.",
+      st3_t: "You get the report",
+      st3_d: "A clean Excel file and clear visuals in 2 weeks, with 3 practical ideas.",
+      btn_raw: "Before (Raw)",
+      btn_clean: "After (Clean)",
+      th_date: "Date",
+      th_cust: "Customer",
+      th_item: "Item",
+      th_amt: "Amount",
+      th_sea: "Season",
+      th_cat: "Category",
+      th_net: "Net",
+      td_rm: "Removed",
+      td_raw1: "Casita w/tax",
+      td_raw2: "bar / dinner",
+      td_dt: "Dec 22, 2026",
+      td_hi: "High",
+      td_c1: "Lodging",
+      td_c2: "Bar &amp; dinners",
+
+      s6_eye: "Full privacy",
+      s6_title: "Zero risk for Verdad.",
+      p1_t: "I never log into QuickBooks",
+      p1_d: "I only receive the 2 files you choose to share.",
+      p2_t: "No names or public figures",
+      p2_d: "For my portfolio I would only use percentages, never real amounts or names.",
+      p3_t: "Free of charge ($0)",
+      p3_d: "I gain real experience and you get a ready-to-use overview.",
+      footer_role: "Economics &amp; Industrial Eng. · Thank you for your time",
+
+      nav_prev: "Back",
+      nav_next: "Next",
+      nav_done: "Done"
+    }
+  };
+
+  let lang = 'es';
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const progressFill = document.getElementById('progressFill');
+  const dotsWrap = document.getElementById('dots');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  let current = 0;
+
+  slides.forEach((_, i) => {
+    const d = document.createElement('span');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    dotsWrap.appendChild(d);
+  });
+  const dots = Array.from(dotsWrap.children);
+
+  function setLang(nextLang) {
+    lang = nextLang;
+    document.documentElement.lang = lang;
+    document.getElementById('langEs').classList.toggle('active', lang === 'es');
+    document.getElementById('langEn').classList.toggle('active', lang === 'en');
+    const dict = I18N[lang];
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+    document.getElementById('svgLow').textContent = dict.svg_low;
+    document.getElementById('svgPeak').textContent = dict.svg_peak;
+    document.getElementById('svgSwell').textContent = dict.svg_swell;
+    renderNavText();
+  }
+
+  function renderNavText() {
+    const dict = I18N[lang];
+    btnPrev.textContent = dict.nav_prev;
+    btnNext.textContent = current === slides.length - 1 ? dict.nav_done : dict.nav_next;
+  }
+
+  function render() {
+    slides.forEach((s, i) => {
+      s.classList.remove('active', 'prev');
+      if (i === current) s.classList.add('active');
+      else if (i < current) s.classList.add('prev');
+    });
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    progressFill.style.width = ((current + 1) / slides.length) * 100 + '%';
+    btnPrev.disabled = current === 0;
+    btnNext.disabled = current === slides.length - 1;
+    renderNavText();
+    slides[current].scrollTop = 0;
+  }
+
+  function go(delta) {
+    const next = current + delta;
+    if (next >= 0 && next < slides.length) {
+      current = next;
+      render();
+    }
+  }
+
+  function setView(mode) {
+    const raw = mode === 'raw';
+    document.getElementById('viewRaw').style.display = raw ? 'block' : 'none';
+    document.getElementById('viewClean').style.display = raw ? 'none' : 'block';
+    document.getElementById('btnRaw').classList.toggle('active', raw);
+    document.getElementById('btnClean').classList.toggle('active', !raw);
+  }
+
+  // Swipe táctil
+  let sx = 0, sy = 0;
+  const vp = document.getElementById('viewport');
+  vp.addEventListener('touchstart', (e) => {
+    sx = e.changedTouches[0].screenX;
+    sy = e.changedTouches[0].screenY;
+  }, { passive: true });
+  vp.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].screenX - sx;
+    const dy = e.changedTouches[0].screenY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      go(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+    else if (e.key === 'ArrowLeft') go(-1);
+  });
+
+  render();
+</script>
+</body>
+</html>
