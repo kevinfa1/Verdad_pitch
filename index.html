@@ -6,18 +6,19 @@
 <title>Verdad Nicaragua</title>
 <style>
   :root {
-    --canvas: #FAF8F4;      /* blanco lino cálido */
-    --sand: #F1ECE2;        /* arena suave */
-    --card: #FFFFFF;        /* blanco limpio */
-    --wood: #2C2620;        /* madera oscura / tinta principal */
-    --wood-soft: #6B6156;   /* texto secundario */
-    --teak: #8C6D4F;        /* madera teca */
-    --jungle: #3B5240;      /* verde selva */
-    --jungle-soft: #EDF2EE;
-    --sea: #496A78;         /* azul Pacífico suave */
-    --sand-line: #E3DBD0;   /* borde sutil */
-    --warm-accent: #B86F52; /* terracota apagada */
-    --warm-soft: #F9F0EC;
+    --ocean-deep: #3B5240;   /* verde selva (marca Verdad) */
+    --ocean-mid: #496A78;    /* azul Pacífico suave */
+    --ocean-soft: #EDF2EE;
+    --canvas: #FAF8F4;       /* blanco lino cálido */
+    --sand: #F1ECE2;         /* arena suave */
+    --card: #FFFFFF;
+    --ink: #2C2620;          /* madera oscura / tinta */
+    --muted: #6B6156;        /* texto secundario cálido */
+    --palm: #8C6D4F;         /* madera teca */
+    --palm-soft: #EDF2EE;
+    --sunset: #B86F52;       /* terracota apagada */
+    --sunset-soft: #F9F0EC;
+    --line: #E3DBD0;
   }
 
   * {
@@ -31,7 +32,7 @@
     height: 100%;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     background: #23201D;
-    color: var(--wood);
+    color: var(--ink);
     overflow: hidden;
   }
 
@@ -45,13 +46,14 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    box-shadow: 0 28px 64px rgba(0,0,0,0.42);
+    box-shadow: 0 28px 70px rgba(0,0,0,0.5);
   }
 
-  /* Encabezado minimalista */
+  /* Barra superior limpia */
   .topbar {
-    padding: 13px 20px 10px;
+    padding: 13px 18px 10px;
     background: var(--canvas);
+    border-bottom: 1px solid var(--line);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -63,14 +65,14 @@
     font-size: 13px;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--wood);
+    color: var(--ink);
   }
 
-  /* Botón compacto ES / EN */
+  /* Botón ES / EN */
   .lang-switch {
     display: inline-flex;
     background: var(--sand);
-    border: 1px solid var(--sand-line);
+    border: 1px solid var(--line);
     border-radius: 99px;
     padding: 2px;
     gap: 2px;
@@ -79,7 +81,7 @@
   .lang-btn {
     border: none;
     background: transparent;
-    color: var(--wood-soft);
+    color: var(--muted);
     font-size: 10.5px;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -90,22 +92,22 @@
   }
 
   .lang-btn.active {
-    background: var(--wood);
+    background: var(--ink);
     color: #FAF8F4;
   }
 
   .progress-track {
     height: 2px;
-    background: var(--sand-line);
+    background: var(--line);
     width: 100%;
     flex-shrink: 0;
   }
 
   .progress-fill {
     height: 100%;
-    background: var(--jungle);
-    transition: width 0.3s ease;
-    width: 16.66%;
+    background: var(--ocean-deep);
+    transition: width 0.28s ease;
+    width: 14.28%;
   }
 
   /* Slides */
@@ -118,16 +120,16 @@
   .slide {
     position: absolute;
     inset: 0;
-    padding: 24px 22px 20px;
+    padding: 22px 20px 20px;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     opacity: 0;
     transform: translateX(22px);
     pointer-events: none;
-    transition: opacity 0.28s ease, transform 0.28s ease;
+    transition: opacity 0.26s ease, transform 0.26s ease;
     display: flex;
     flex-direction: column;
-    gap: 17px;
+    gap: 15px;
   }
 
   .slide.active {
@@ -142,21 +144,21 @@
 
   .eyebrow {
     font-size: 10.5px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--teak);
+    color: var(--palm);
   }
 
   h1, h2 {
     font-family: Georgia, "Times New Roman", serif;
     font-weight: 400;
-    color: var(--wood);
+    color: var(--ink);
     letter-spacing: -0.01em;
   }
 
   h1 {
-    font-size: 30px;
+    font-size: 29px;
     line-height: 1.15;
   }
 
@@ -166,18 +168,22 @@
   }
 
   .subtitle {
-    font-size: 14px;
-    line-height: 1.5;
-    color: var(--wood-soft);
+    font-size: 13.8px;
+    line-height: 1.48;
+    color: var(--muted);
   }
 
-  /* Cover con gráfico elegante */
+  /* Cover / Paradox (Slide 1) & Wave Forecast (Slide 2) */
   .slide-cover {
-    background: linear-gradient(175deg, #3B5240 0%, #2B3C2F 60%, #232E27 100%);
+    background:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(175deg, #3B5240 0%, #2B3C2F 60%, #232E27 100%);
+    background-size: 28px 28px, 28px 28px, 100% 100%;
     color: #FAF8F4;
     justify-content: space-between;
-    padding: 32px 24px 24px;
-    gap: 16px;
+    padding: 28px 22px 24px;
+    gap: 15px;
   }
 
   .slide-cover h1 {
@@ -186,24 +192,24 @@
 
   .slide-cover .subtitle {
     color: rgba(250,248,244,0.82);
-    margin-top: 10px;
-    font-size: 14px;
+    margin-top: 8px;
   }
 
   .cover-visual {
-    background: rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.07);
     border: 1px solid rgba(255,255,255,0.14);
     border-radius: 16px;
-    padding: 15px 12px 10px;
+    padding: 14px 12px 10px;
   }
 
   .cover-visual-label {
     display: flex;
     justify-content: space-between;
-    font-size: 10px;
-    letter-spacing: 0.1em;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: rgba(250,248,244,0.68);
+    color: rgba(245,247,246,0.68);
     margin-bottom: 6px;
     padding: 0 2px;
   }
@@ -212,7 +218,7 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
-    border-top: 1px solid rgba(255,255,255,0.16);
+    border-top: 1px solid rgba(255,255,255,0.14);
     padding-top: 16px;
   }
 
@@ -221,8 +227,8 @@
     gap: 11px;
     align-items: flex-start;
     font-size: 13.5px;
-    line-height: 1.4;
-    color: rgba(255,255,255,0.92);
+    line-height: 1.38;
+    color: rgba(255,255,255,0.94);
   }
 
   .hook-dot {
@@ -234,60 +240,128 @@
     flex-shrink: 0;
   }
 
-  /* Superficies limpias */
+  /* Escalera visual tipo bloques (Slide 2 - sin % ni jerga) */
+  .lego-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .lego-row {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 7px 10px;
+    display: grid;
+    grid-template-columns: 24px 92px 1fr;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lego-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #FAF8F4;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lego-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.18;
+  }
+
+  .lego-svg {
+    width: 100%;
+    height: 48px;
+    display: block;
+  }
+
+  .lego-row.final {
+    border-color: var(--ocean-deep);
+    background: #FFFDF2;
+  }
+
+  /* Crédito persistente sutil en cada página (excepto última que conserva su cierre) */
+  .author-strip {
+    padding: 5px 18px 0;
+    background: var(--card);
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: 10.5px;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .author-strip strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* Tarjetas limpias */
   .panel {
     background: var(--card);
-    border: 1px solid var(--sand-line);
+    border: 1px solid var(--line);
     border-radius: 14px;
-    padding: 16px;
+    padding: 15px 16px;
   }
 
   .panel-soft {
     background: var(--sand);
-    border-radius: 14px;
-    padding: 14px 16px;
+    border-radius: 12px;
+    padding: 13px 15px;
     font-size: 13px;
-    line-height: 1.45;
-    color: var(--wood);
+    line-height: 1.44;
+    color: var(--ink);
   }
 
   .big-stat-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    gap: 11px;
   }
 
   .stat-card {
     background: var(--card);
-    border: 1px solid var(--sand-line);
+    border: 1px solid var(--line);
     border-radius: 12px;
-    padding: 14px 12px;
+    padding: 13px 13px;
   }
 
   .stat-label {
-    font-size: 10.5px;
+    font-size: 10px;
+    font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--wood-soft);
+    color: var(--muted);
     margin-bottom: 4px;
   }
 
   .stat-num {
     font-family: Georgia, "Times New Roman", serif;
     font-size: 26px;
-    color: var(--wood);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--ink);
   }
 
-  .stat-num.jungle { color: var(--jungle); }
-  .stat-num.warm { color: var(--warm-accent); }
+  .stat-num.palm { color: var(--ocean-deep); }
+  .stat-num.sunset { color: var(--sunset); }
 
   .stat-note {
     font-size: 11.5px;
-    color: var(--wood-soft);
+    color: var(--muted);
     margin-top: 2px;
   }
 
-  /* Barras simples */
+  /* Barras limpias */
   .mix-row {
     margin-bottom: 11px;
   }
@@ -296,7 +370,7 @@
     display: flex;
     justify-content: space-between;
     font-size: 13px;
-    color: var(--wood);
+    color: var(--ink);
     margin-bottom: 5px;
   }
   .mix-track {
@@ -310,62 +384,75 @@
     border-radius: 99px;
   }
 
-  /* Hero insight box */
+  /* Bloque destacado */
   .hero-note {
-    background: var(--jungle-soft);
-    border-left: 3px solid var(--jungle);
+    background: var(--palm-soft);
+    border-left: 3px solid var(--ocean-deep);
     border-radius: 0 12px 12px 0;
     padding: 14px 15px;
   }
 
-  .hero-note.warm {
-    background: var(--warm-soft);
-    border-left-color: var(--warm-accent);
+  .hero-note.sunset {
+    background: var(--sunset-soft);
+    border-left-color: var(--sunset);
   }
 
   .hero-note-title {
     font-family: Georgia, "Times New Roman", serif;
     font-size: 21px;
-    color: var(--wood);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--ink);
     margin-bottom: 4px;
   }
 
   .hero-note-body {
     font-size: 13px;
-    line-height: 1.45;
-    color: var(--wood-soft);
+    line-height: 1.44;
+    color: var(--muted);
   }
 
-  /* Pasos simples */
+  /* Pasos claros tipo checklist */
   .step-card {
     display: flex;
-    gap: 14px;
+    gap: 13px;
     align-items: flex-start;
-    padding: 13px 0;
-    border-bottom: 1px solid var(--sand-line);
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
   }
   .step-card:last-child { border-bottom: none; padding-bottom: 0; }
 
   .step-num {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 20px;
-    color: var(--teak);
-    width: 24px;
+    width: 25px;
+    height: 25px;
+    border-radius: 8px;
+    background: var(--ocean-soft);
+    color: var(--ocean-deep);
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
-    line-height: 1.1;
+    margin-top: 1px;
+  }
+
+  .step-num.ok {
+    background: var(--palm-soft);
+    color: var(--ocean-deep);
   }
 
   .step-title {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--wood);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
     margin-bottom: 2px;
   }
 
   .step-desc {
-    font-size: 12.5px;
+    font-size: 12.2px;
     line-height: 1.4;
-    color: var(--wood-soft);
+    color: var(--muted);
   }
 
   /* Toggle Antes / Después */
@@ -383,8 +470,8 @@
     background: transparent;
     padding: 8px 6px;
     font-size: 12px;
-    font-weight: 600;
-    color: var(--wood-soft);
+    font-weight: 700;
+    color: var(--muted);
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -392,8 +479,8 @@
 
   .toggle-btn.active {
     background: var(--card);
-    color: var(--wood);
-    box-shadow: 0 2px 6px rgba(44,38,32,0.08);
+    color: var(--ocean-deep);
+    box-shadow: 0 2px 6px rgba(17,43,57,0.08);
   }
 
   .mini-table {
@@ -403,78 +490,85 @@
   }
   .mini-table th {
     text-align: left;
-    font-size: 10px;
+    font-size: 9.5px;
+    font-weight: 800;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--wood-soft);
+    color: var(--muted);
     padding: 7px 6px;
-    border-bottom: 1px solid var(--sand-line);
+    border-bottom: 1px solid var(--line);
   }
   .mini-table td {
     padding: 8px 6px;
-    border-bottom: 1px solid #F3EFE8;
-    color: var(--wood);
+    border-bottom: 1px solid #F0F2F1;
+    color: var(--ink);
   }
   .mini-table tr:last-child td { border-bottom: none; }
   .pill-hide {
     font-size: 10px;
-    color: var(--warm-accent);
-    background: var(--warm-soft);
+    color: var(--sunset);
+    background: var(--sunset-soft);
     padding: 2px 6px;
     border-radius: 4px;
-    font-weight: 600;
+    font-weight: 700;
   }
 
-  /* Footer de navegación */
+  /* Footer de navegación (botones más grandes para móvil) */
   .nav-bar {
-    padding: 12px 20px calc(14px + env(safe-area-inset-bottom));
-    background: var(--canvas);
-    border-top: 1px solid var(--sand-line);
+    padding: 9px 16px calc(15px + env(safe-area-inset-bottom));
+    background: var(--card);
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     flex-shrink: 0;
   }
 
   .nav-btn {
-    border: 1px solid var(--sand-line);
-    background: transparent;
-    color: var(--wood);
-    font-size: 13px;
-    font-weight: 600;
-    padding: 9px 16px;
+    border: 1px solid var(--line);
+    background: var(--canvas);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 700;
+    padding: 13px 22px;
     border-radius: 99px;
     cursor: pointer;
-    min-width: 92px;
+    min-width: 118px;
+    letter-spacing: -0.01em;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+
+  .nav-btn:active {
+    transform: scale(0.97);
   }
 
   .nav-btn.primary {
-    background: var(--jungle);
-    border-color: var(--jungle);
+    background: var(--ocean-deep);
+    border-color: var(--ocean-deep);
     color: #FFFFFF;
   }
 
   .nav-btn:disabled {
-    opacity: 0.3;
+    opacity: 0.32;
     cursor: not-allowed;
   }
 
   .dots {
     display: flex;
-    gap: 6px;
+    gap: 5px;
     align-items: center;
   }
   .dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--sand-line);
+    background: #D2C9BC;
     transition: all 0.2s ease;
   }
   .dot.active {
     width: 16px;
     border-radius: 99px;
-    background: var(--jungle);
+    background: var(--ocean-deep);
   }
 </style>
 </head>
@@ -494,24 +588,24 @@
 
   <div class="slides-viewport" id="viewport">
 
-    <!-- SLIDE 1: HOOK CON GRÁFICO -->
+    <!-- SLIDE 1: HOOK (PRONÓSTICO DEL AÑO) -->
     <section class="slide slide-cover active">
       <div>
-        <h1 data-i18n="s1_title">Más claridad en los números de Verdad.</h1>
+        <h1 data-i18n="s1_title">Leer el año como un pronóstico de olas.</h1>
         <p class="subtitle" data-i18n="s1_sub">
-          Una vista simple de un año completo, sin cambiar lo que ya hacen bien.
+          Menos ruido, más calma para tomar decisiones con los números reales de Verdad.
         </p>
       </div>
 
       <div class="cover-visual">
         <div class="cover-visual-label">
-          <span data-i18n="m_jan">Enero</span>
-          <span data-i18n="s1_chart_lbl">Ritmo anual</span>
-          <span data-i18n="m_dec">Diciembre</span>
+          <span data-i18n="m_jan">Ene</span>
+          <span data-i18n="s1_chart_lbl">Ritmo del año</span>
+          <span data-i18n="m_dec">Dic</span>
         </div>
-        <svg viewBox="0 0 320 122" width="100%" height="auto" aria-label="Annual rhythm">
+        <svg viewBox="0 0 320 124" width="100%" height="auto" aria-label="Annual wave curve">
           <defs>
-            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id="waveArea" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#C9B296" stop-opacity="0.45"/>
               <stop offset="100%" stop-color="#C9B296" stop-opacity="0.02"/>
             </linearGradient>
@@ -519,7 +613,7 @@
           <line x1="12" y1="30" x2="308" y2="30" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
           <line x1="12" y1="64" x2="308" y2="64" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="3 3"/>
           <line x1="12" y1="98" x2="308" y2="98" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-          <path d="M12,34 C32,32 48,36 68,35 C88,34 102,48 122,68 C142,84 156,74 176,68 C196,62 214,82 234,92 C250,97 262,92 276,64 C288,40 298,28 308,22 L308,98 L12,98 Z" fill="url(#areaGrad)"/>
+          <path d="M12,34 C32,32 48,36 68,35 C88,34 102,48 122,68 C142,84 156,74 176,68 C196,62 214,82 234,92 C250,97 262,92 276,64 C288,40 298,28 308,22 L308,98 L12,98 Z" fill="url(#waveArea)"/>
           <path d="M12,34 C32,32 48,36 68,35 C88,34 102,48 122,68 C142,84 156,74 176,68 C196,62 214,82 234,92 C250,97 262,92 276,64 C288,40 298,28 308,22" fill="none" stroke="#E5D5BF" stroke-width="2.2" stroke-linecap="round"/>
 
           <circle cx="242" cy="94" r="4" fill="#B86F52" stroke="#FAF8F4" stroke-width="1.4"/>
@@ -534,19 +628,223 @@
       </div>
 
       <div class="hook-list">
-        <div class="hook-item"><span class="hook-dot"></span><span data-i18n="s1_b1"><strong>Mejores y peores meses</strong> para proteger tarifas todo el año.</span></div>
+        <div class="hook-item"><span class="hook-dot"></span><span data-i18n="s1_b1"><strong>Mejores y peores meses</strong> para anticipar temporada con calma.</span></div>
         <div class="hook-item"><span class="hook-dot"></span><span data-i18n="s1_b2"><strong>Ingeniería de menú y extras</strong> que más margen dejan por huésped.</span></div>
-        <div class="hook-item"><span class="hook-dot"></span><span data-i18n="s1_b3"><strong>Cuánto se va en comisiones</strong> de Booking frente a reserva directa.</span></div>
+        <div class="hook-item"><span class="hook-dot"></span><span data-i18n="s1_b3"><strong>Dinámicas ocultas</strong> que mueven tus resultados sin que se note a simple vista.</span></div>
       </div>
     </section>
 
-    <!-- SLIDE 2: LO QUE VEN 1 (EL AÑO) -->
+    <!-- SLIDE 2: QUÉ ES CONTAR UNA HISTORIA CON DATOS (ESTILO BLOQUES) -->
+    <section class="slide" style="justify-content:center; gap:14px;">
+      <div>
+        <div class="eyebrow" data-i18n="s0_eye">La idea en 5 segundos</div>
+        <h2 data-i18n="s0_title">De piezas sueltas a una historia clara.</h2>
+      </div>
+
+      <div class="lego-flow">
+        <!-- 1. Recolectar (pila caótica y llena de bloques LEGO vivos) -->
+        <div class="lego-row">
+          <div class="lego-num">1</div>
+          <div class="lego-label" data-i18n="lg_1">Juntar datos</div>
+          <svg class="lego-svg" viewBox="0 0 180 48" aria-label="Messy pile of bricks">
+            <!-- Base desordenada -->
+            <g>
+              <rect x="6" y="34" width="26" height="10" rx="1.2" fill="#006CB7" transform="rotate(-5 19 39)"/>
+              <rect x="28" y="35" width="28" height="10" rx="1.2" fill="#E3000B" transform="rotate(4 42 40)"/>
+              <rect x="52" y="34" width="24" height="10" rx="1.2" fill="#FFD500" transform="rotate(-6 64 39)"/>
+              <rect x="72" y="35" width="30" height="10" rx="1.2" fill="#009B4D" transform="rotate(3 87 40)"/>
+              <rect x="98" y="34" width="26" height="10" rx="1.2" fill="#F57D20" transform="rotate(-4 111 39)"/>
+              <rect x="120" y="35" width="28" height="10" rx="1.2" fill="#006CB7" transform="rotate(7 134 40)"/>
+              <rect x="142" y="33" width="26" height="10" rx="1.2" fill="#E3000B" transform="rotate(-9 155 38)"/>
+            </g>
+            <!-- Capa media superpuesta y torcida -->
+            <g>
+              <rect x="18" y="25" width="24" height="10" rx="1.2" fill="#FFD500" transform="rotate(14 30 30)"/>
+              <rect x="38" y="23" width="26" height="10" rx="1.2" fill="#009B4D" transform="rotate(-11 51 28)"/>
+              <rect x="60" y="24" width="28" height="10" rx="1.2" fill="#E3000B" transform="rotate(9 74 29)"/>
+              <rect x="84" y="22" width="22" height="10" rx="1.2" fill="#006CB7" transform="rotate(-16 95 27)"/>
+              <rect x="102" y="24" width="26" height="10" rx="1.2" fill="#FFD500" transform="rotate(12 115 29)"/>
+              <rect x="124" y="23" width="24" height="10" rx="1.2" fill="#009B4D" transform="rotate(-10 136 28)"/>
+              <rect x="146" y="26" width="18" height="9" rx="1.2" fill="#F57D20" transform="rotate(18 155 30)"/>
+            </g>
+            <!-- Capa superior (montaña desordenada) -->
+            <g>
+              <rect x="34" y="14" width="22" height="9" rx="1.2" fill="#006CB7" transform="rotate(-18 45 18)"/>
+              <rect x="54" y="12" width="24" height="9" rx="1.2" fill="#FFD500" transform="rotate(15 66 16)"/>
+              <rect x="74" y="11" width="22" height="9" rx="1.2" fill="#F57D20" transform="rotate(-9 85 15)"/>
+              <rect x="92" y="13" width="24" height="9" rx="1.2" fill="#E3000B" transform="rotate(17 104 17)"/>
+              <rect x="114" y="15" width="20" height="9" rx="1.2" fill="#8B5CF6" transform="rotate(-14 124 19)"/>
+              <!-- Pico caótico -->
+              <rect x="66" y="4" width="18" height="8" rx="1.2" fill="#009B4D" transform="rotate(12 75 8)"/>
+              <rect x="86" y="5" width="16" height="8" rx="1.2" fill="#006CB7" transform="rotate(-22 94 9)"/>
+            </g>
+            <!-- Pequeños studs dispersos -->
+            <circle cx="24" cy="33" r="1.8" fill="#4FA3E0"/>
+            <circle cx="48" cy="22" r="1.8" fill="#3BC77E"/>
+            <circle cx="72" cy="21" r="1.8" fill="#FF6B6B"/>
+            <circle cx="96" cy="10" r="1.8" fill="#FFE666"/>
+            <circle cx="116" cy="22" r="1.8" fill="#FFAB66"/>
+            <circle cx="136" cy="21" r="1.8" fill="#3BC77E"/>
+            <circle cx="66" cy="33" r="1.8" fill="#FFE666"/>
+          </svg>
+        </div>
+
+        <!-- 2. Limpiar (4 montoncitos ordenados por color vivo) -->
+        <div class="lego-row">
+          <div class="lego-num">2</div>
+          <div class="lego-label" data-i18n="lg_2">Ordenar</div>
+          <svg class="lego-svg" viewBox="0 0 180 48" aria-label="Sorted by color">
+            <!-- Grupo azul -->
+            <g fill="#006CB7">
+              <rect x="8" y="30" width="11" height="8" rx="1"/><rect x="20" y="31" width="11" height="8" rx="1"/>
+              <rect x="12" y="21" width="11" height="8" rx="1"/><rect x="23" y="22" width="10" height="8" rx="1"/>
+              <rect x="16" y="13" width="10" height="7" rx="1"/>
+            </g>
+            <!-- Grupo rojo -->
+            <g fill="#E3000B">
+              <rect x="52" y="30" width="11" height="8" rx="1"/><rect x="64" y="31" width="11" height="8" rx="1"/>
+              <rect x="56" y="21" width="11" height="8" rx="1"/><rect x="67" y="22" width="10" height="8" rx="1"/>
+              <rect x="60" y="13" width="10" height="7" rx="1"/>
+            </g>
+            <!-- Grupo verde -->
+            <g fill="#009B4D">
+              <rect x="96" y="30" width="11" height="8" rx="1"/><rect x="108" y="31" width="11" height="8" rx="1"/>
+              <rect x="100" y="21" width="11" height="8" rx="1"/><rect x="111" y="22" width="10" height="8" rx="1"/>
+              <rect x="104" y="13" width="10" height="7" rx="1"/>
+            </g>
+            <!-- Grupo amarillo/naranja -->
+            <g fill="#FFD500">
+              <rect x="140" y="30" width="11" height="8" rx="1"/><rect x="152" y="31" width="11" height="8" rx="1"/>
+              <rect x="144" y="21" width="11" height="8" rx="1"/>
+            </g>
+            <g fill="#F57D20">
+              <rect x="155" y="22" width="10" height="8" rx="1"/><rect x="148" y="13" width="10" height="7" rx="1"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 3. Patrones (cada fila tiene bloques más anchos: cortos -> medianos -> largos) -->
+        <div class="lego-row">
+          <div class="lego-num">3</div>
+          <div class="lego-label" data-i18n="lg_3">Ver patrones</div>
+          <svg class="lego-svg" viewBox="0 0 180 48" aria-label="Aligned patterns by size">
+            <!-- Fila 1: cortos (ancho 18) -->
+            <rect x="28"  y="7" width="18" height="8" rx="1.2" fill="#009B4D"/>
+            <rect x="60"  y="7" width="18" height="8" rx="1.2" fill="#E3000B"/>
+            <rect x="92"  y="7" width="18" height="8" rx="1.2" fill="#006CB7"/>
+            <rect x="124" y="7" width="18" height="8" rx="1.2" fill="#F57D20"/>
+            <!-- Studs fila 1 (2 por pieza) -->
+            <g fill="#FFFFFF" opacity="0.55">
+              <circle cx="33" cy="6.2" r="1.2"/><circle cx="41" cy="6.2" r="1.2"/>
+              <circle cx="65" cy="6.2" r="1.2"/><circle cx="73" cy="6.2" r="1.2"/>
+              <circle cx="97" cy="6.2" r="1.2"/><circle cx="105" cy="6.2" r="1.2"/>
+              <circle cx="129" cy="6.2" r="1.2"/><circle cx="137" cy="6.2" r="1.2"/>
+            </g>
+
+            <!-- Fila 2: medianos (ancho 28) -->
+            <rect x="18"  y="20" width="28" height="8" rx="1.2" fill="#009B4D"/>
+            <rect x="54"  y="20" width="28" height="8" rx="1.2" fill="#FFD500"/>
+            <rect x="90"  y="20" width="28" height="8" rx="1.2" fill="#006CB7"/>
+            <rect x="126" y="20" width="28" height="8" rx="1.2" fill="#222222"/>
+            <!-- Studs fila 2 (3 por pieza) -->
+            <g fill="#FFFFFF" opacity="0.45">
+              <circle cx="24" cy="19.2" r="1.2"/><circle cx="32" cy="19.2" r="1.2"/><circle cx="40" cy="19.2" r="1.2"/>
+              <circle cx="60" cy="19.2" r="1.2"/><circle cx="68" cy="19.2" r="1.2"/><circle cx="76" cy="19.2" r="1.2"/>
+              <circle cx="96" cy="19.2" r="1.2"/><circle cx="104" cy="19.2" r="1.2"/><circle cx="112" cy="19.2" r="1.2"/>
+              <circle cx="132" cy="19.2" r="1.2"/><circle cx="140" cy="19.2" r="1.2"/><circle cx="148" cy="19.2" r="1.2"/>
+            </g>
+
+            <!-- Fila 3: largos (ancho 38) -->
+            <rect x="6"   y="33" width="38" height="8" rx="1.2" fill="#8B5CF6"/>
+            <rect x="49"  y="33" width="38" height="8" rx="1.2" fill="#EC4899"/>
+            <rect x="92"  y="33" width="38" height="8" rx="1.2" fill="#E3000B"/>
+            <rect x="135" y="33" width="38" height="8" rx="1.2" fill="#F9A8D4"/>
+            <!-- Studs fila 3 (4 por pieza) -->
+            <g fill="#FFFFFF" opacity="0.45">
+              <circle cx="12" cy="32.2" r="1.2"/><circle cx="21" cy="32.2" r="1.2"/><circle cx="30" cy="32.2" r="1.2"/><circle cx="39" cy="32.2" r="1.2"/>
+              <circle cx="55" cy="32.2" r="1.2"/><circle cx="64" cy="32.2" r="1.2"/><circle cx="73" cy="32.2" r="1.2"/><circle cx="82" cy="32.2" r="1.2"/>
+              <circle cx="98" cy="32.2" r="1.2"/><circle cx="107" cy="32.2" r="1.2"/><circle cx="116" cy="32.2" r="1.2"/><circle cx="125" cy="32.2" r="1.2"/>
+              <circle cx="141" cy="32.2" r="1.2"/><circle cx="150" cy="32.2" r="1.2"/><circle cx="159" cy="32.2" r="1.2"/><circle cx="168" cy="32.2" r="1.2"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 4. Visualizar (antes todo vivo -> después solo resalta la torre roja) -->
+        <div class="lego-row">
+          <div class="lego-num">4</div>
+          <div class="lego-label" data-i18n="lg_4">Resaltar lo clave</div>
+          <svg class="lego-svg" viewBox="0 0 180 48" aria-label="Before and after highlighted bar chart">
+            <!-- Izquierda: todas vivas -->
+            <rect x="8"  y="33" width="12" height="10" rx="1" fill="#006CB7"/>
+            <rect x="22" y="25" width="12" height="18" rx="1" fill="#FFD500"/>
+            <rect x="36" y="18" width="12" height="25" rx="1" fill="#009B4D"/>
+            <rect x="50" y="23" width="12" height="20" rx="1" fill="#F57D20"/>
+            <rect x="64" y="6"  width="13" height="37" rx="1" fill="#E3000B"/>
+            <line x1="6" y1="43" x2="79" y2="43" stroke="#C5BEB3" stroke-width="1"/>
+            <!-- Flecha -->
+            <circle cx="90" cy="24" r="7" fill="#FFFFFF" stroke="#2C2620" stroke-width="1.2"/>
+            <path d="M87.5,24 L92.5,24 M90.5,21.5 L93,24 L90.5,26.5" stroke="#2C2620" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Derecha: atenuadas excepto la ROJA -->
+            <rect x="103" y="33" width="12" height="10" rx="1" fill="#006CB7" opacity="0.28"/>
+            <rect x="117" y="25" width="12" height="18" rx="1" fill="#FFD500" opacity="0.30"/>
+            <rect x="131" y="18" width="12" height="25" rx="1" fill="#009B4D" opacity="0.28"/>
+            <rect x="145" y="23" width="12" height="20" rx="1" fill="#F57D20" opacity="0.30"/>
+            <rect x="159" y="6"  width="13" height="37" rx="1" fill="#E3000B"/>
+            <!-- Studs de la torre roja -->
+            <rect x="160.5" y="3.5" width="4" height="2.5" rx="0.6" fill="#E3000B"/>
+            <rect x="166.5" y="3.5" width="4" height="2.5" rx="0.6" fill="#E3000B"/>
+            <line x1="101" y1="43" x2="174" y2="43" stroke="#C5BEB3" stroke-width="1"/>
+          </svg>
+        </div>
+
+        <!-- 5. Contar la historia (castillo amarillo estilo LEGO) -->
+        <div class="lego-row final">
+          <div class="lego-num" style="background:#E3000B;">5</div>
+          <div class="lego-label" data-i18n="lg_5">Ver la historia</div>
+          <svg class="lego-svg" viewBox="0 0 180 48" aria-label="Built yellow castle">
+            <!-- Base verde -->
+            <rect x="22" y="40" width="136" height="5" rx="1.5" fill="#009B4D"/>
+            <!-- Muralla central -->
+            <rect x="46" y="24" width="88" height="16" fill="#FFD500" stroke="#D9A800" stroke-width="0.9"/>
+            <!-- Almenas centrales -->
+            <rect x="52" y="20" width="9" height="4" fill="#FFD500"/>
+            <rect x="67" y="20" width="9" height="4" fill="#FFD500"/>
+            <rect x="104" y="20" width="9" height="4" fill="#FFD500"/>
+            <rect x="119" y="20" width="9" height="4" fill="#FFD500"/>
+            <!-- Torre izquierda -->
+            <rect x="30" y="13" width="22" height="27" fill="#FFD500" stroke="#D9A800" stroke-width="0.9"/>
+            <rect x="28" y="9" width="26" height="5" fill="#F5C400"/>
+            <line x1="41" y1="2" x2="41" y2="9" stroke="#2C2620" stroke-width="1.2"/>
+            <polygon points="41,2 51,5 41,8" fill="#E3000B"/>
+            <!-- Torre derecha -->
+            <rect x="128" y="13" width="22" height="27" fill="#FFD500" stroke="#D9A800" stroke-width="0.9"/>
+            <rect x="126" y="9" width="26" height="5" fill="#F5C400"/>
+            <line x1="139" y1="2" x2="139" y2="9" stroke="#2C2620" stroke-width="1.2"/>
+            <polygon points="139,2 149,5 139,8" fill="#006CB7"/>
+            <!-- Torre central alta -->
+            <rect x="78" y="10" width="24" height="30" fill="#FFE033" stroke="#D9A800" stroke-width="0.9"/>
+            <polygon points="75,10 90,1 105,10" fill="#E3000B"/>
+            <!-- Puerta arqueada -->
+            <path d="M84,40 L84,31 A6,6 0 0,1 96,31 L96,40 Z" fill="#2C2620"/>
+            <!-- Ventanas -->
+            <rect x="38" y="20" width="6" height="7" rx="1" fill="#2C2620"/>
+            <rect x="136" y="20" width="6" height="7" rx="1" fill="#2C2620"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="panel-soft" style="text-align:center;" data-i18n="s0_foot">
+        Mismas piezas. <strong>Una imagen clara que se entiende sola.</strong>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: EL AÑO (1 DE 3) -->
     <section class="slide">
       <div>
-        <div class="eyebrow" data-i18n="s2_eye">Lo que van a ver · 1 de 3</div>
+        <div class="eyebrow" data-i18n="s2_eye">Vista 1 de 3 · El ritmo</div>
         <h2 data-i18n="s2_title">Diciembre vende 4 veces más que octubre.</h2>
         <p class="subtitle" style="margin-top:6px;" data-i18n="s2_sub">
-          Vista clara del ritmo mensual de ocupación e ingresos.
+          Igual que leer la marea antes de entrar al agua: ver el año completo en un plano simple.
         </p>
       </div>
 
@@ -583,12 +881,12 @@
       <div class="big-stat-row">
         <div class="stat-card">
           <div class="stat-label" data-i18n="s2_high_lbl">Temporada Alta</div>
-          <div class="stat-num jungle">83%</div>
+          <div class="stat-num palm">83%</div>
           <div class="stat-note" data-i18n="s2_high_sub">Noviembre – Abril</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label" data-i18n="s2_low_lbl">Temporada Verde</div>
-          <div class="stat-num warm">46%</div>
+          <div class="stat-label" data-i18n="s2_low_lbl">Swell / Verde</div>
+          <div class="stat-num sunset">46%</div>
           <div class="stat-note" data-i18n="s2_low_sub">Mayo – Octubre</div>
         </div>
       </div>
@@ -598,13 +896,13 @@
       </div>
     </section>
 
-    <!-- SLIDE 3: LO QUE VEN 2 (EXTRAS E INGENIERIA DE MENU) -->
+    <!-- SLIDE 4: EXTRAS E INGENIERÍA DE MENÚ (2 DE 3) -->
     <section class="slide">
       <div>
-        <div class="eyebrow" data-i18n="s3_eye">Lo que van a ver · 2 de 3</div>
+        <div class="eyebrow" data-i18n="s3_eye">Vista 2 de 3 · El mix</div>
         <h2 data-i18n="s3_title">Casi la mitad del ingreso viene de extras.</h2>
         <p class="subtitle" style="margin-top:6px;" data-i18n="s3_sub">
-          Identificar qué experiencias —y qué platos o bebidas— dejan más margen.
+          Identificar qué experiencias, platos y bebidas dejan más margen.
         </p>
       </div>
 
@@ -619,23 +917,23 @@
         <div class="stat-label" style="margin-bottom:12px;" data-i18n="s3_mix_lbl">De dónde entra el dinero</div>
         <div class="mix-row">
           <div class="mix-top"><span data-i18n="cat_rooms">Casitas y habitaciones</span><strong>58%</strong></div>
-          <div class="mix-track"><div class="mix-fill" style="width:58%; background:var(--jungle);"></div></div>
+          <div class="mix-track"><div class="mix-fill" style="width:58%; background:var(--ocean-deep);"></div></div>
         </div>
         <div class="mix-row">
           <div class="mix-top"><span data-i18n="cat_fb">Bar y cenas</span><strong>21%</strong></div>
-          <div class="mix-track"><div class="mix-fill" style="width:21%; background:var(--warm-accent);"></div></div>
+          <div class="mix-track"><div class="mix-fill" style="width:21%; background:var(--sunset);"></div></div>
         </div>
         <div class="mix-row">
           <div class="mix-top"><span data-i18n="cat_surf">Surf</span><strong>11%</strong></div>
-          <div class="mix-track"><div class="mix-fill" style="width:11%; background:var(--sea);"></div></div>
+          <div class="mix-track"><div class="mix-fill" style="width:11%; background:var(--palm);"></div></div>
         </div>
         <div class="mix-row">
           <div class="mix-top"><span data-i18n="cat_well">Yoga y masajes</span><strong>7%</strong></div>
-          <div class="mix-track"><div class="mix-fill" style="width:7%; background:var(--teak);"></div></div>
+          <div class="mix-track"><div class="mix-fill" style="width:7%; background:var(--ocean-mid);"></div></div>
         </div>
         <div class="mix-row">
           <div class="mix-top"><span data-i18n="cat_boat">Viajes en panga</span><strong>4%</strong></div>
-          <div class="mix-track"><div class="mix-fill" style="width:4%; background:#9BA89E;"></div></div>
+          <div class="mix-track"><div class="mix-fill" style="width:4%; background:#8A9B9F;"></div></div>
         </div>
       </div>
 
@@ -644,13 +942,13 @@
       </div>
     </section>
 
-    <!-- SLIDE 4: LO QUE VEN 3 (COMISIONES BOOKING VS DIRECTO) -->
+    <!-- SLIDE 5: DINÁMICAS OCULTAS (3 DE 3, SOLO PORCENTAJES) -->
     <section class="slide">
       <div>
-        <div class="eyebrow" data-i18n="s4_eye">Lo que van a ver · 3 de 3</div>
-        <h2 data-i18n="s4_title">Cuánto dinero se queda en comisiones.</h2>
+        <div class="eyebrow" data-i18n="s4_eye">Vista 3 de 3 · Dinámicas ocultas</div>
+        <h2 data-i18n="s4_title">Lo que no se ve en el total del mes.</h2>
         <p class="subtitle" style="margin-top:6px;" data-i18n="s4_sub">
-          Con su reputación en TripAdvisor, cada reserva directa vale más que una por plataforma.
+          Dos reservas con la misma tarifa pueden dejar porcentajes muy distintos en casa.
         </p>
       </div>
 
@@ -658,40 +956,40 @@
         <div class="stat-label" style="margin-bottom:12px;" data-i18n="s4_mix_lbl">Cómo reservan los huéspedes</div>
         <div class="mix-row">
           <div class="mix-top"><span data-i18n="ch_direct">Directo Web</span><strong>38%</strong></div>
-          <div class="mix-track"><div class="mix-fill" style="width:38%; background:var(--jungle);"></div></div>
+          <div class="mix-track"><div class="mix-fill" style="width:38%; background:var(--ocean-deep);"></div></div>
         </div>
         <div class="mix-row">
-          <div class="mix-top"><span data-i18n="ch_ota">Booking / Plataformas</span><strong>28%</strong></div>
-          <div class="mix-track"><div class="mix-fill" style="width:28%; background:var(--warm-accent);"></div></div>
+          <div class="mix-top"><span data-i18n="ch_ota">Plataformas externas</span><strong>28%</strong></div>
+          <div class="mix-track"><div class="mix-fill" style="width:28%; background:var(--sunset);"></div></div>
         </div>
         <div class="mix-row">
           <div class="mix-top"><span data-i18n="ch_pkg">Paquetes Surf / Wellness</span><strong>20%</strong></div>
-          <div class="mix-track"><div class="mix-fill" style="width:20%; background:var(--sea);"></div></div>
+          <div class="mix-track"><div class="mix-fill" style="width:20%; background:var(--ocean-mid);"></div></div>
         </div>
         <div class="mix-row">
           <div class="mix-top"><span data-i18n="ch_ref">Referidos / Retiros</span><strong>14%</strong></div>
-          <div class="mix-track"><div class="mix-fill" style="width:14%; background:var(--teak);"></div></div>
+          <div class="mix-track"><div class="mix-fill" style="width:14%; background:var(--palm);"></div></div>
         </div>
       </div>
 
-      <div class="hero-note warm">
-        <div class="hero-note-title" data-i18n="s4_box_title">~$17,200 – $20,600 / año</div>
+      <div class="hero-note sunset">
+        <div class="hero-note-title" data-i18n="s4_box_title">15% – 18% por reserva</div>
         <div class="hero-note-body" data-i18n="s4_box_body">
-          Estimado que se va en comisiones (15–18%) cuando un cuarto entra por Booking en vez de directo.
+          Fracción silenciosa que se pierde en intermediarios, sin contar el impacto de descuentos, temporada y hábitos de compra.
         </div>
       </div>
 
       <div class="panel-soft" data-i18n="s4_take">
-        <strong>En resumen:</strong> dinero extra en casa sin necesidad de recibir más huéspedes ni subir precios.
+        <strong>En resumen:</strong> más margen sin necesidad de recibir más huéspedes ni subir tarifas.
       </div>
     </section>
 
-    <!-- SLIDE 5: COMO FUNCIONA (SIMPLE) -->
+    <!-- SLIDE 6: CÓMO FUNCIONA (+ EXPLICACIÓN Y VARIABLES MACRO) -->
     <section class="slide">
       <div>
         <div class="eyebrow" data-i18n="s5_eye">Cómo funciona</div>
         <h2 data-i18n="s5_title">Simple, en 3 pasos.</h2>
-        <p class="subtitle" style="margin-top:4px;" data-i18n="s5_sub">Ustedes casi no tienen que hacer nada.</p>
+        <p class="subtitle" style="margin-top:4px;" data-i18n="s5_sub">Cero carga extra en el día a día.</p>
       </div>
 
       <div class="panel">
@@ -699,21 +997,21 @@
           <div class="step-num">1</div>
           <div>
             <div class="step-title" data-i18n="st1_t">Exportan 2 archivos de QuickBooks</div>
-            <div class="step-desc" data-i18n="st1_d">El resumen mensual de gastos/ingresos y las ventas por servicio. Sin contraseñas ni nombres de clientes.</div>
+            <div class="step-desc" data-i18n="st1_d">Resumen mensual y ventas por servicio. Sin contraseñas ni nombres de clientes.</div>
           </div>
         </div>
         <div class="step-card">
           <div class="step-num">2</div>
           <div>
-            <div class="step-title" data-i18n="st2_t">Yo ordeno todo</div>
-            <div class="step-desc" data-i18n="st2_d">Junto fechas, limpio categorías y separo impuestos para que los números sean fáciles de leer.</div>
+            <div class="step-title" data-i18n="st2_t">Ordeno y cruzo con el entorno</div>
+            <div class="step-desc" data-i18n="st2_d">Cruzo sus números con variables externas (turismo, clima, tipo de cambio y temporadas globales) que explican el pulso del negocio.</div>
           </div>
         </div>
         <div class="step-card">
           <div class="step-num">3</div>
           <div>
-            <div class="step-title" data-i18n="st3_t">Les entrego el reporte</div>
-            <div class="step-desc" data-i18n="st3_d">Un Excel ordenado y gráficos claros en 2 semanas, con 3 ideas prácticas.</div>
+            <div class="step-title" data-i18n="st3_t">Gráficos claros + explicación</div>
+            <div class="step-desc" data-i18n="st3_d">Entrego gráficos y resultados listos en 2 semanas, y me siento a explicárselos paso a paso.</div>
           </div>
         </div>
       </div>
@@ -730,12 +1028,12 @@
               <th data-i18n="th_date">Fecha</th>
               <th data-i18n="th_cust">Cliente</th>
               <th data-i18n="th_item">Concepto</th>
-              <th data-i18n="th_amt">Monto</th>
+              <th data-i18n="th_pct">Peso</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>12/22/26</td><td><span class="pill-hide" data-i18n="td_rm">Se borra</span></td><td data-i18n="td_raw1">Casita c/imp.</td><td>$258</td></tr>
-            <tr><td>22-dic</td><td><span class="pill-hide" data-i18n="td_rm">Se borra</span></td><td data-i18n="td_raw2">bar / cena</td><td>$142</td></tr>
+            <tr><td>12/22/26</td><td><span class="pill-hide" data-i18n="td_rm">Se borra</span></td><td data-i18n="td_raw1">Casita c/imp.</td><td>?</td></tr>
+            <tr><td>22-dic</td><td><span class="pill-hide" data-i18n="td_rm">Se borra</span></td><td data-i18n="td_raw2">bar / cena</td><td>?</td></tr>
           </tbody>
         </table>
       </div>
@@ -747,18 +1045,18 @@
               <th data-i18n="th_date">Fecha</th>
               <th data-i18n="th_sea">Temporada</th>
               <th data-i18n="th_cat">Categoría</th>
-              <th data-i18n="th_net">Neto</th>
+              <th data-i18n="th_pct">%</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td data-i18n="td_dt">22 dic 2026</td><td data-i18n="td_hi">Alta</td><td data-i18n="td_c1">Alojamiento</td><td><strong>$225</strong></td></tr>
-            <tr><td data-i18n="td_dt">22 dic 2026</td><td data-i18n="td_hi">Alta</td><td data-i18n="td_c2">Bar y cenas</td><td><strong>$142</strong></td></tr>
+            <tr><td data-i18n="td_dt">22 dic 2026</td><td data-i18n="td_hi">Alta</td><td data-i18n="td_c1">Alojamiento</td><td><strong>58%</strong></td></tr>
+            <tr><td data-i18n="td_dt">22 dic 2026</td><td data-i18n="td_hi">Alta</td><td data-i18n="td_c2">Bar y cenas</td><td><strong>21%</strong></td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- SLIDE 6: CIERRE Y PRIVACIDAD -->
+    <!-- SLIDE 7: PRIVACIDAD Y CIERRE -->
     <section class="slide" style="justify-content:space-between;">
       <div style="display:flex; flex-direction:column; gap:18px;">
         <div>
@@ -768,35 +1066,40 @@
 
         <div class="panel">
           <div class="step-card" style="padding-top:0;">
-            <div class="step-num" style="color:var(--jungle);">✓</div>
+            <div class="step-num ok">✓</div>
             <div>
               <div class="step-title" data-i18n="p1_t">Nunca entro a QuickBooks</div>
               <div class="step-desc" data-i18n="p1_d">Solo recibo los 2 archivos que ustedes decidan enviar.</div>
             </div>
           </div>
           <div class="step-card">
-            <div class="step-num" style="color:var(--jungle);">✓</div>
+            <div class="step-num ok">✓</div>
             <div>
               <div class="step-title" data-i18n="p2_t">Cero nombres ni cifras públicas</div>
               <div class="step-desc" data-i18n="p2_d">Para mi portafolio solo usaría porcentajes, nunca montos reales ni nombres.</div>
             </div>
           </div>
           <div class="step-card">
-            <div class="step-num" style="color:var(--jungle);">✓</div>
+            <div class="step-num ok">✓</div>
             <div>
-              <div class="step-title" data-i18n="p3_t">Sin costo ($0)</div>
-              <div class="step-desc" data-i18n="p3_d">Yo gano experiencia real y ustedes un diagnóstico listo para usar.</div>
+              <div class="step-title" data-i18n="p3_t">Sin costo</div>
+              <div class="step-desc" data-i18n="p3_d">Yo gano experiencia real y ustedes gráficos y respuestas claras para usar.</div>
             </div>
           </div>
         </div>
       </div>
 
-      <div style="text-align:center; padding-top:12px; border-top:1px solid var(--sand-line);">
-        <div style="font-family:Georgia, serif; font-size:16px; color:var(--wood);">Kevin Flores</div>
-        <div style="font-size:11.5px; color:var(--wood-soft); margin-top:2px;" data-i18n="footer_role">Economía &amp; Ing. Industrial · Gracias por el espacio</div>
+      <div style="text-align:center; padding-top:12px; border-top:1px solid var(--line);">
+        <div style="font-family:Georgia, serif; font-size:16px; color:var(--ink);">Kevin Flores</div>
+        <div style="font-size:11.5px; color:var(--muted); margin-top:2px;" data-i18n="footer_role">Economía &amp; Ing. Industrial · Gracias por el espacio</div>
       </div>
     </section>
 
+  </div>
+
+  <!-- Crédito persistente en todas las páginas -->
+  <div class="author-strip" id="authorStrip" data-i18n="author_bar">
+    <strong>Kevin Flores</strong> · Economía &amp; Ing. Industrial
   </div>
 
   <!-- Navegación -->
@@ -810,30 +1113,39 @@
 <script>
   const I18N = {
     es: {
-      s1_title: "Más claridad en los números de Verdad.",
-      s1_sub: "Una vista simple de un año completo, sin cambiar lo que ya hacen bien.",
-      m_jan: "Enero",
-      m_dec: "Diciembre",
-      s1_chart_lbl: "Ritmo anual",
+      s0_eye: "La idea en 5 segundos",
+      s0_title: "De piezas sueltas a una historia clara.",
+      lg_1: "Juntar datos",
+      lg_2: "Ordenar",
+      lg_3: "Ver patrones",
+      lg_4: "Resaltar lo clave",
+      lg_5: "Ver la historia",
+      s0_foot: "Mismas piezas. <strong>Una imagen clara que se entiende sola.</strong>",
+
+      s1_title: "Leer el año como un pronóstico de olas.",
+      s1_sub: "Menos ruido, más calma para tomar decisiones con los números reales de Verdad.",
+      m_jan: "Ene",
+      m_dec: "Dic",
+      s1_chart_lbl: "Ritmo del año",
       svg_low: "Valle · Oct",
       svg_peak: "Pico · Dic (4x)",
       svg_swell: "Swell · Jul",
-      s1_b1: "<strong>Mejores y peores meses</strong> para proteger tarifas todo el año.",
+      s1_b1: "<strong>Mejores y peores meses</strong> para anticipar temporada con calma.",
       s1_b2: "<strong>Ingeniería de menú y extras</strong> que más margen dejan por huésped.",
-      s1_b3: "<strong>Cuánto se va en comisiones</strong> de Booking frente a reserva directa.",
+      s1_b3: "<strong>Dinámicas ocultas</strong> que mueven tus resultados sin que se note a simple vista.",
 
-      s2_eye: "Lo que van a ver · 1 de 3",
+      s2_eye: "Vista 1 de 3 · El ritmo",
       s2_title: "Diciembre vende 4 veces más que octubre.",
-      s2_sub: "Vista clara del ritmo mensual de ocupación e ingresos.",
+      s2_sub: "Igual que leer la marea antes de entrar al agua: ver el año completo en un plano simple.",
       s2_high_lbl: "Temporada Alta",
       s2_high_sub: "Noviembre – Abril",
-      s2_low_lbl: "Temporada Verde",
+      s2_low_lbl: "Swell / Verde",
       s2_low_sub: "Mayo – Octubre",
       s2_take: "<strong>Decisión simple:</strong> anticipar retiros y alianzas en meses bajos, y proteger fechas pico con estadías mínimas.",
 
-      s3_eye: "Lo que van a ver · 2 de 3",
+      s3_eye: "Vista 2 de 3 · El mix",
       s3_title: "Casi la mitad del ingreso viene de extras.",
-      s3_sub: "Identificar qué experiencias —y qué platos o bebidas— dejan más margen.",
+      s3_sub: "Identificar qué experiencias, platos y bebidas dejan más margen.",
       s3_box_title: "Ingeniería de menú",
       s3_box_body: "Detectar qué platos y bebidas del bar son los más rentables y populares para destacarlo mejor, sin subir precios a ciegas.",
       s3_mix_lbl: "De dónde entra el dinero",
@@ -844,36 +1156,35 @@
       cat_boat: "Viajes en panga",
       s3_take: "<strong>Decisión simple:</strong> enfocar esfuerzo en las experiencias y el menú que más valor dejan por huésped.",
 
-      s4_eye: "Lo que van a ver · 3 de 3",
-      s4_title: "Cuánto dinero se queda en comisiones.",
-      s4_sub: "Con su reputación en TripAdvisor, cada reserva directa vale más que una por plataforma.",
+      s4_eye: "Vista 3 de 3 · Dinámicas ocultas",
+      s4_title: "Lo que no se ve en el total del mes.",
+      s4_sub: "Dos reservas con la misma tarifa pueden dejar porcentajes muy distintos en casa.",
       s4_mix_lbl: "Cómo reservan los huéspedes",
       ch_direct: "Directo Web",
-      ch_ota: "Booking / Plataformas",
+      ch_ota: "Plataformas externas",
       ch_pkg: "Paquetes Surf / Wellness",
       ch_ref: "Referidos / Retiros",
-      s4_box_title: "~$17,200 – $20,600 / año",
-      s4_box_body: "Estimado que se va en comisiones (15–18%) cuando un cuarto entra por Booking en vez de directo.",
-      s4_take: "<strong>En resumen:</strong> dinero extra en casa sin necesidad de recibir más huéspedes ni subir precios.",
+      s4_box_title: "15% – 18% por reserva",
+      s4_box_body: "Fracción silenciosa que se pierde en intermediarios, sin contar el impacto de descuentos, temporada y hábitos de compra.",
+      s4_take: "<strong>En resumen:</strong> más margen sin necesidad de recibir más huéspedes ni subir tarifas.",
 
       s5_eye: "Cómo funciona",
       s5_title: "Simple, en 3 pasos.",
-      s5_sub: "Ustedes casi no tienen que hacer nada.",
+      s5_sub: "Cero carga extra en el día a día.",
       st1_t: "Exportan 2 archivos de QuickBooks",
-      st1_d: "El resumen mensual de gastos/ingresos y las ventas por servicio. Sin contraseñas ni nombres de clientes.",
-      st2_t: "Yo ordeno todo",
-      st2_d: "Junto fechas, limpio categorías y separo impuestos para que los números sean fáciles de leer.",
-      st3_t: "Les entrego el reporte",
-      st3_d: "Un Excel ordenado y gráficos claros en 2 semanas, con 3 ideas prácticas.",
+      st1_d: "Resumen mensual y ventas por servicio. Sin contraseñas ni nombres de clientes.",
+      st2_t: "Ordeno y cruzo con el entorno",
+      st2_d: "Cruzo sus números con variables externas (turismo, clima, tipo de cambio y temporadas globales) que explican el pulso del negocio.",
+      st3_t: "Gráficos claros + explicación",
+      st3_d: "Entrego gráficos y resultados listos en 2 semanas, y me siento a explicárselos paso a paso.",
       btn_raw: "Antes (Crudo)",
       btn_clean: "Después (Ordenado)",
       th_date: "Fecha",
       th_cust: "Cliente",
       th_item: "Concepto",
-      th_amt: "Monto",
+      th_pct: "Peso",
       th_sea: "Temporada",
       th_cat: "Categoría",
-      th_net: "Neto",
       td_rm: "Se borra",
       td_raw1: "Casita c/imp.",
       td_raw2: "bar / cena",
@@ -888,39 +1199,49 @@
       p1_d: "Solo recibo los 2 archivos que ustedes decidan enviar.",
       p2_t: "Cero nombres ni cifras públicas",
       p2_d: "Para mi portafolio solo usaría porcentajes, nunca montos reales ni nombres.",
-      p3_t: "Sin costo ($0)",
-      p3_d: "Yo gano experiencia real y ustedes un diagnóstico listo para usar.",
+      p3_t: "Sin costo",
+      p3_d: "Yo gano experiencia real y ustedes gráficos y respuestas claras para usar.",
       footer_role: "Economía & Ing. Industrial · Gracias por el espacio",
 
+      author_bar: "<strong>Kevin Flores</strong> · Economía &amp; Ing. Industrial",
       nav_prev: "Anterior",
       nav_next: "Siguiente",
       nav_done: "Listo"
     },
     en: {
-      s1_title: "Clearer visibility into Verdad’s numbers.",
-      s1_sub: "A simple full-year view, without changing what you already do well.",
-      m_jan: "January",
-      m_dec: "December",
-      s1_chart_lbl: "Annual rhythm",
+      s0_eye: "The idea in 5 seconds",
+      s0_title: "From loose pieces to a clear story.",
+      lg_1: "Gather data",
+      lg_2: "Organize",
+      lg_3: "Spot patterns",
+      lg_4: "Highlight what matters",
+      lg_5: "See the story",
+      s0_foot: "Same pieces. <strong>One clear picture that explains itself.</strong>",
+
+      s1_title: "Read the year like a surf forecast.",
+      s1_sub: "Less noise, calmer decisions with Verdad’s real numbers.",
+      m_jan: "Jan",
+      m_dec: "Dec",
+      s1_chart_lbl: "Yearly rhythm",
       svg_low: "Low · Oct",
       svg_peak: "Peak · Dec (4x)",
       svg_swell: "Swell · Jul",
-      s1_b1: "<strong>Peak and slow months</strong> to protect rates all year long.",
-      s1_b2: "<strong>Menu engineering &amp; extras</strong> that bring the highest margin per guest.",
-      s1_b3: "<strong>How much goes to Booking fees</strong> versus direct bookings.",
+      s1_b1: "<strong>Peak and slow months</strong> to plan every season calmly.",
+      s1_b2: "<strong>Menu engineering &amp; extras</strong> that bring the best margin per guest.",
+      s1_b3: "<strong>Hidden dynamics</strong> moving your results beneath the surface.",
 
-      s2_eye: "What you’ll see · 1 of 3",
+      s2_eye: "View 1 of 3 · The rhythm",
       s2_title: "December earns 4 times more than October.",
-      s2_sub: "A clear picture of monthly occupancy and revenue rhythm.",
+      s2_sub: "Just like reading the tide before paddling out: the whole year in one clean view.",
       s2_high_lbl: "High Season",
       s2_high_sub: "November – April",
-      s2_low_lbl: "Green Season",
+      s2_low_lbl: "Swell / Green",
       s2_low_sub: "May – October",
       s2_take: "<strong>Simple takeaway:</strong> plan retreats and partnerships ahead of slow months, and protect peak dates with minimum stays.",
 
-      s3_eye: "What you’ll see · 2 of 3",
+      s3_eye: "View 2 of 3 · The mix",
       s3_title: "Nearly half of revenue comes from extras.",
-      s3_sub: "Spot which experiences —and which dishes or drinks— earn the best margin.",
+      s3_sub: "Spot which experiences, dishes, and drinks earn the best margin.",
       s3_box_title: "Menu engineering",
       s3_box_body: "Identify your most profitable and popular food &amp; bar items to highlight them better, without blindly raising prices.",
       s3_mix_lbl: "Where revenue comes from",
@@ -931,36 +1252,35 @@
       cat_boat: "Boat trips",
       s3_take: "<strong>Simple takeaway:</strong> focus energy on the experiences and menu items that bring the most value per guest.",
 
-      s4_eye: "What you’ll see · 3 of 3",
-      s4_title: "How much stays in platform fees.",
-      s4_sub: "With your TripAdvisor reputation, every direct booking is worth more than a platform booking.",
+      s4_eye: "View 3 of 3 · Hidden dynamics",
+      s4_title: "What doesn’t show up in monthly totals.",
+      s4_sub: "Two bookings at the exact same rate can leave very different percentages in-house.",
       s4_mix_lbl: "How guests book",
       ch_direct: "Direct Web",
-      ch_ota: "Booking / OTAs",
+      ch_ota: "External platforms",
       ch_pkg: "Surf / Wellness Packages",
       ch_ref: "Referrals / Retreats",
-      s4_box_title: "~$17,200 – $20,600 / year",
-      s4_box_body: "Estimated fees lost (15–18%) when a room books through Booking instead of directly.",
-      s4_take: "<strong>Bottom line:</strong> extra money kept in-house without needing more guests or higher rates.",
+      s4_box_title: "15% – 18% per booking",
+      s4_box_body: "Silent share lost to middlemen, before even counting discounts, seasonality, and guest habits.",
+      s4_take: "<strong>Bottom line:</strong> stronger margins without needing more guests or higher rates.",
 
       s5_eye: "How it works",
       s5_title: "Simple, in 3 steps.",
-      s5_sub: "Almost no effort required on your end.",
+      s5_sub: "Zero extra daily workload.",
       st1_t: "Export 2 files from QuickBooks",
-      st1_d: "Monthly income/expense summary and sales by service. No passwords or guest names.",
-      st2_t: "I organize everything",
-      st2_d: "I align dates, clean up categories, and separate taxes so the numbers are easy to read.",
-      st3_t: "You get the report",
-      st3_d: "A clean Excel file and clear visuals in 2 weeks, with 3 practical ideas.",
+      st1_d: "Monthly summary and sales by service. No passwords or guest names.",
+      st2_t: "Organize &amp; cross-check the context",
+      st2_d: "I pair your numbers with external trends (tourism, weather, exchange rates, global seasons) that explain the pulse of the business.",
+      st3_t: "Clear charts + walkthrough",
+      st3_d: "I deliver clear visuals and results in 2 weeks, and gladly walk you through every insight step by step.",
       btn_raw: "Before (Raw)",
       btn_clean: "After (Clean)",
       th_date: "Date",
       th_cust: "Customer",
       th_item: "Item",
-      th_amt: "Amount",
+      th_pct: "Share",
       th_sea: "Season",
       th_cat: "Category",
-      th_net: "Net",
       td_rm: "Removed",
       td_raw1: "Casita w/tax",
       td_raw2: "bar / dinner",
@@ -975,10 +1295,11 @@
       p1_d: "I only receive the 2 files you choose to share.",
       p2_t: "No names or public figures",
       p2_d: "For my portfolio I would only use percentages, never real amounts or names.",
-      p3_t: "Free of charge ($0)",
-      p3_d: "I gain real experience and you get a ready-to-use overview.",
+      p3_t: "No cost",
+      p3_d: "I gain real experience and you get clear charts and answers ready to use.",
       footer_role: "Economics &amp; Industrial Eng. · Thank you for your time",
 
+      author_bar: "<strong>Kevin Flores</strong> · Economics &amp; Industrial Eng.",
       nav_prev: "Back",
       nav_next: "Next",
       nav_done: "Done"
@@ -1032,6 +1353,8 @@
     progressFill.style.width = ((current + 1) / slides.length) * 100 + '%';
     btnPrev.disabled = current === 0;
     btnNext.disabled = current === slides.length - 1;
+    const isLast = current === slides.length - 1;
+    document.getElementById('authorStrip').style.visibility = isLast ? 'hidden' : 'visible';
     renderNavText();
     slides[current].scrollTop = 0;
   }
